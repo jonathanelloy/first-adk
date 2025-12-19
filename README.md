@@ -9,8 +9,7 @@ Simple AI Agent to answer simple stocks questions with integration with Financia
 
 ### Steps:
 1. uv venv
-2a. For linux source .venv/bin/activate
-2b. For windows .venv\Scripts\activate
+2. For linux [source .venv/bin/activate], windows do [.venv\Scripts\activate]
 3. uv sync
 4. ./start.sh
 
@@ -24,9 +23,9 @@ Interaction 2 and 3
 ### Design
 1. For prompting I generate it from AI itself from the given functionalities/tools that I provided.
 Make sure that the AI understand that it has all the tools necessary to respond to user.
-2a. For compound tools, Price and Peers can be called together and top 3 Profiles Peers will wait for Peers task.
+2. For compound tools, Price and Peers can be called together and top 3 Profiles Peers will wait for Peers task.
 After Peers task done, I created 3 tasks for fetching 3 profiles altogeher before return it to upstream.
-2b. For initial Price and Peers, I created two tasks and create a gather pool. Only then gather pool done, I created
+For initial Price and Peers, I created two tasks and create a gather pool. Only then gather pool done, I created
 3 tasks for top 3 peers, and create another gather pool. Once all of them returned, compile it in one dictionary.
 
 ### AI Tool Usages
